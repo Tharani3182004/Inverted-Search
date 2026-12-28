@@ -1,78 +1,141 @@
-# Arbitrary Precision Calculator (APC)
+# Inverted Search Engine
 
-## 📌 Overview
+## 📌 Project Overview
 
-The **Arbitrary Precision Calculator (APC)** is a command-line application developed in C to perform arithmetic operations on large numbers that exceed the range of standard built-in data types.
+The **Inverted Search Engine** is a menu-driven application developed using C programming. It creates an inverted index for multiple text files and helps users search for words efficiently.
 
-It uses a **Doubly Linked List** to store and process individual digits, allowing arithmetic operations to be performed on large numbers.
+The project uses a **Hash Table and Singly Linked Lists** to store words, filenames, and word frequencies.
+
+An inverted index maps each unique word to the files in which it appears and records how many times it occurs in each file.
 
 ## 🚀 Features
 
-- Addition of large numbers
-- Subtraction of large numbers
-- Multiplication of large numbers
-- Division of large numbers
-- Supports large integer values
-- Uses linked list operations for digit manipulation
+- **Create Database:** Reads multiple text files and creates an inverted index.
+- **Display Database:** Displays all words, file counts, filenames, and word frequencies.
+- **Search Database:** Searches for a particular word and displays the files containing it.
+- **Update Database:** Restores a previously saved database from a `.txt` file.
+- **Save Database:** Saves the indexed database into a text file.
+- **File Validation:** Validates the database filename and file extension.
 
 ## 🛠️ Technologies Used
 
 - **Programming Language:** C
-- **Data Structure:** Doubly Linked List
-- **Concepts:** Pointers, Dynamic Memory Allocation, Functions, Structures
+- **Data Structures:** Hash Table, Singly Linked Lists
+- **Concepts:**
+  - Pointers
+  - Dynamic Memory Allocation
+  - Structures
+  - File Handling
+  - String Manipulation
+  - Command-Line Arguments
+
+## 🧠 Data Structures
+
+### 1. Hash Table
+A hash table containing 26 indexes is used to organize words based on their first alphabet.
+
+### 2. Main Node
+Stores:
+- Unique word
+- Number of files containing the word
+- Pointer to the Sub Node
+- Pointer to the next Main Node
+
+### 3. Sub Node
+Stores:
+- Filename
+- Number of occurrences of the word in that file
+- Pointer to the next Sub Node
 
 ## 📂 Project Structure
 
 ```text
-APC/
+Inverted Search/
 │
 ├── main.c
-├── apc.h
-├── addition.c
-├── subtraction.c
-├── multiplication.c
-├── division.c
-├── compare.c
-├── digit_to_list.c
-└── print_list.c
+├── inverted_search.h
+├── create_database.c
+├── display_database.c
+├── search_database.c
+├── update_database.c
+├── save_database.c
+│
+├── f1.txt
+├── f2.txt
+├── f3.txt
+│
+├── backup.txt
+├── bachup.txt
+├── save.txt
+└── empty.txt
 ```
-
-*Note: Update the file names above to match the actual files in your repository.*
 
 ## ⚙️ Compilation
 
-Compile the project using GCC:
+Compile all C source files using GCC:
 
 ```bash
-gcc *.c -o apc
+gcc *.c -o inverted_search
 ```
 
 ## ▶️ Execution
 
-Run the executable:
+Run the program by passing text files as command-line arguments:
 
 ```bash
-./apc
+./inverted_search f1.txt f2.txt f3.txt
 ```
 
-The program accepts command-line arguments in this format:
-
-```bash
-./apc 123456789 + 987654321
-```
-
-## 💡 Sample Output
+## 📋 Menu Options
 
 ```text
-Result: 1111111110
+------ INVERTED SEARCH ------
+
+1. Create Database
+2. Display Database
+3. Search Database
+4. Update Database
+5. Save Database
+6. Exit
+```
+
+## 🔍 Sample Search Output
+
+```text
+Enter your choice: 3
+
+Enter the word to search: hello
+
+Word hello is present in 2 files
+In f1.txt 3 time(s)
+In f2.txt 1 time(s)
+```
+
+## 💾 Database Storage Format
+
+The database is saved in a structured text format.
+
+Each record starts and ends with `#` and contains:
+- Hash index
+- Word
+- File count
+- Filename
+- Word count
+
+Example:
+
+```text
+#7;hello;2;f1.txt;3;f2.txt;1;#
 ```
 
 ## 🎯 Learning Outcomes
 
-- Improved understanding of linked lists.
+- Gained practical experience with Hash Tables and Linked Lists.
+- Understood the working of an Inverted Index.
+- Improved pointer manipulation skills.
 - Practiced dynamic memory allocation.
-- Learned to handle large integer arithmetic.
-- Improved pointer manipulation and modular programming skills.
+- Learned file reading, writing, and database restoration.
+- Developed problem-solving and debugging skills.
 
 ## 👩‍💻 Author
-Tharani S
+Tharani
